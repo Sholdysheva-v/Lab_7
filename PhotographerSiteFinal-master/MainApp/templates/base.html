@@ -1,0 +1,62 @@
+{% load static %}
+{% load photo_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Фотоуслуги{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen bg-gray-50 flex flex-col">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <a href="{% url 'index' %}" class="text-2xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
+                    Фотоуслуги
+                </a>
+                <nav>
+                    <ul class="flex space-x-8">
+                        <li><a href="{% url 'index' %}" class="text-gray-700 hover:text-blue-600 transition-colors">Главная</a></li>
+                        <li><a href="{% url 'photo_sessions_list' %}" class="text-gray-700 hover:text-blue-600 transition-colors">Фотосессии</a></li>
+                        <li><a href="{% url 'order' 1 %}" class="text-gray-700 hover:text-blue-600 transition-colors">Мой заказ</a></li>
+                        <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors">О нас</a></li>
+                        <li><a href="#" class="text-gray-700 hover:text-blue-600 transition-colors">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+    
+    <footer class="bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <p class="text-center">© {% now "Y" %} Фотоуслуги. Все права защищены.</p>
+        </div>
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
